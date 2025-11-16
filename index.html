@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Node.js Backend Roadmap</title>
+  <meta name="description" content="Comprehensive Backend Development with Node.js roadmap — ready to upload to GitHub."/>
+  <style>
+    :root{
+      --bg:#f5f7fa; --card:#ffffff; --muted:#6b7280; --text:#0f1724; --accent:#0f4c81;
+      --radius:10px; --glass: rgba(15,20,36,0.03); --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      padding:28px;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:1100px;margin:0 auto;}
+    header{display:flex;align-items:center;gap:16px; margin-bottom:18px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent),#0a8bd6);
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+      box-shadow: 0 6px 18px rgba(10,20,40,0.08);
+    }
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+    .controls{display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap}
+    input[type=search]{background:transparent;border:1px solid #e6eef8;padding:10px 12px;border-radius:10px;color:var(--text);min-width:260px;box-shadow:0 2px 6px rgba(10,20,40,0.03)}
+    button{background:var(--card);border:1px solid rgba(15,20,36,0.06);color:var(--text);padding:8px 12px;border-radius:8px;cursor:pointer;font-weight:600}
+    .muted{color:var(--muted);font-size:13px}
+    .top-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:18px}
+    .section{
+      background:var(--card);border-radius:var(--radius);box-shadow:0 6px 18px rgba(2,6,23,0.04);
+      border:1px solid #e6eef8;overflow:hidden;
+    }
+    .section-header{
+      display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;
+      background:linear-gradient(180deg, rgba(15,20,36,0.02), transparent);
+    }
+    .section-meta{display:flex;flex-direction:column}
+    .section-meta .title{font-size:15px;font-weight:700}
+    .section-meta .sub{font-size:12px;color:var(--muted)}
+    .chev{margin-left:auto;opacity:0.9;transition:transform .18s ease}
+    details summary{all:unset;display:block}
+    details[open] .chev{transform:rotate(180deg)}
+    .topic-list{padding:10px 22px 18px 56px;background:linear-gradient(180deg, rgba(15,20,36,0.01), transparent);border-top:1px solid rgba(15,20,36,0.02)}
+    .topic-list ul{margin:0;padding-left:18px;display:grid;gap:6px}
+    .topic{display:block;padding:8px 12px;border-radius:8px;background:rgba(15,20,36,0.02);font-size:13px;color:var(--text)}
+    .topic small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    .badge{background:#eef2ff;color:#0f1724;padding:6px 8px;border-radius:999px;font-weight:700;font-size:12px;border:1px solid rgba(10,20,40,0.03)}
+    footer{margin-top:18px;color:var(--muted);text-align:center;font-size:13px}
+    .actions-row{display:flex;align-items:center;gap:8px;padding:10px 0}
+    @media (max-width:880px){.controls{width:100%} input[type=search]{min-width:100%}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Node</div>
+      <div style="min-width:360px">
+        <h1>Backend Development with Node.js — Roadmap</h1>
+        <p class="lead">Comprehensive course syllabus. Click any section to reveal its topics. Search, download or copy the JSON.</p>
+
+        <div class="controls">
+          <input id="search" type="search" placeholder="Search topics, e.g. Express, Streams, MongoDB" aria-label="Search topics" />
+          <div class="top-actions">
+            <button id="expandAll" title="Expand all sections">Expand All</button>
+            <button id="collapseAll" title="Collapse all sections">Collapse All</button>
+            <button id="download" title="Download roadmap JSON">Download JSON</button>
+            <button id="copy" title="Copy JSON to clipboard">Copy JSON</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="actions-row muted">
+      <div class="muted">Tip: Save this file to your GitHub repo. GitHub can preview static HTML files and you can enable GitHub Pages to host it.</div>
+    </div>
+
+    <main id="grid" class="grid" aria-live="polite"></main>
+
+   <footer style="text-align:center;margin-top:40px;color:#555;font-size:14px;">© Learn With Ruhin</footer>
+  </div>
+
+  <script>
+    // FULL ROADMAP JSON (embedded)
+    const roadmap = {
+      "title": "Backend Development with Node.js - Full Course Roadmap",
+      "sections": [
+        {
+          "section": 1,
+          "title": "Introduction to Backend and Node.js",
+          "topics": [
+            "Prerequisites",
+            "What Is Backend & Client Server Architecture?",
+            "CLI vs GUI",
+            "What Is Node.js and What Is It Used For?",
+            "Installing Node.js",
+            "Running Our First Node.js Code",
+            "Why Node.js vs JavaScript in Browser?",
+            "Brief History of Node.js"
+          ]
+        },
+        {
+          "section": 2,
+          "title": "Basics of Terminal",
+          "topics": [
+            "Introduction to Terminal and Shell",
+            "Basic Commands (echo, pwd, whoami)",
+            "Navigating File System (cd)",
+            "Listing Files (ls)",
+            "File and Directory Operations (touch, mkdir, cp, mv, rm, rmdir)",
+            "Viewing & Editing Files (cat, nano, vim)",
+            "What is Prompt?",
+            "Configuring Terminal with .bashrc",
+            "Using Aliases"
+          ]
+        },
+        {
+          "section": 3,
+          "title": "Basics of OS",
+          "topics": [
+            "CPU, Processor, Core",
+            "OS and Kernel",
+            "What is Process?",
+            "Thread, Concurrency, Parallelism",
+            "Can a Process Exist Without a Thread?",
+            "Debugging Worker Threads",
+            "Environment Variables",
+            "Setting and Using Environment Variables",
+            "Installing WSL",
+            "Windows vs Linux PATH System",
+            "Executable Files",
+            "Managing File Permissions",
+            "How Commands Get Executed?",
+            "Process Object in Node.js"
+          ]
+        },
+        {
+          "section": 4,
+          "title": "Fundamentals of Node.js",
+          "topics": [
+            "Module System in Node.js",
+            "CommonJS",
+            "module.exports vs exports",
+            "Module Object",
+            "Module Wrapper Function",
+            "Custom Require Function",
+            "ES Modules",
+            "__filename and __dirname in ESM",
+            "Why Node Has Two Module Systems?",
+            "Types of Modules",
+            "NPM & Packages",
+            "Creating and Publishing NPM Module",
+            "package.json Explained",
+            "Shebang",
+            "Library vs CLI Packages",
+            "Local vs Global Packages",
+            "How NPX Works",
+            "FS Module",
+            "Word Counter CLI Project",
+            "File Operations (rename, delete, move, copy)"
+          ]
+        },
+        {
+          "section": 5,
+          "title": "Data Representation in Computing",
+          "topics": [
+            "Decimal Number System",
+            "Octal Number System",
+            "Hexadecimal Number System",
+            "Binary Number System",
+            "Programmer Calculator",
+            "Digital Data Units",
+            "Binary Data at Physical Level",
+            "Why Decimal System?",
+            "Character Sets vs Encodings",
+            "ASCII & Unicode",
+            "UTF-8 Deep Dive",
+            "Unicode Planes",
+            "UTF-8 vs UTF-16 vs UTF-32",
+            "BOM & Endianness"
+          ]
+        },
+        {
+          "section": 6,
+          "title": "Buffers in Node.js",
+          "topics": [
+            "Introduction to Buffers",
+            "ArrayBuffer in JS",
+            "Signed & Unsigned Values",
+            "Reading & Writing Buffers",
+            "Writing Multi-Byte Data",
+            "Typed Arrays",
+            "Transferring Buffer Data",
+            "Buffer in Node.js",
+            "alloc vs allocUnsafe",
+            "Buffer Pool",
+            "Buffer Methods",
+            "Buffer Limitations",
+            "Base64 Encoding",
+            "Base64 in Node.js"
+          ]
+        },
+        {
+          "section": 7,
+          "title": "Event-Driven Architecture",
+          "topics": [
+            "What is I/O Operation?",
+            "Async I/O",
+            "Event-Driven Architecture",
+            "EventEmitter Class",
+            "Creating & Emitting Events",
+            "EventEmitter Methods"
+          ]
+        },
+        {
+          "section": 8,
+          "title": "Node.js Streams",
+          "topics": [
+            "What are Streams?",
+            "Types of Streams",
+            "Readable Streams",
+            "Readable Stream States",
+            "Internal Buffer",
+            "Writable Streams",
+            "Backpressure",
+            "Closing Streams",
+            "Writable Stream States",
+            "Piping Streams",
+            "pipeline()",
+            "Duplex, Transform, PassThrough",
+            "File Descriptor",
+            "FD Read and Write",
+            "Opening Files in Different Modes",
+            "Write Large Data Efficiently",
+            "Streams with Promises",
+            "Streams in Browser"
+          ]
+        },
+        {
+          "section": 9,
+          "title": "Basics of Networking",
+          "topics": [
+            "Why Networking?",
+            "What is Networking?",
+            "Story of Internet",
+            "Story of DNS",
+            "Story of WWW",
+            "Networking Devices",
+            "Types of Network",
+            "LAN & WAN Setup",
+            "How Internet Comes Home",
+            "Mobile Internet",
+            "IPv4 Deep Dive",
+            "Dynamic vs Static IP",
+            "Private vs Public IP",
+            "Getting Public IP",
+            "Making Laptop Public Server",
+            "Running Multiple Servers",
+            "DNS System",
+            "DNS Hijacking",
+            "IPv6 Explained",
+            "Ports",
+            "MAC Address",
+            "Firewall",
+            "OSI & TCP/IP Models",
+            "TCP & UDP",
+            "SSH & SCP",
+            "SSH Keys",
+            "AWS EC2 Setup"
+          ]
+        },
+        {
+          "section": 10,
+          "title": "Networking with Node.js",
+          "topics": [
+            "UDP Server",
+            "Sockets",
+            "Sending Files via UDP",
+            "TCP Server & Client",
+            "Handling Multiple Clients",
+            "File Transfer via TCP",
+            "HTTP Server using net",
+            "HTTP Headers",
+            "TCP Packet Inspection",
+            "Fetch Double Await Mystery",
+            "Upload Handling",
+            "HTTP Module Server",
+            "HTTP Methods & Status Codes",
+            "Web Server Implementation",
+            "Google Drive Clone",
+            "Preview & Download",
+            "Live Deployment"
+          ]
+        },
+        {
+          "section": 11,
+          "title": "REST APIs with Express.js",
+          "topics": [
+            "Intro to Express",
+            "How Express Works",
+            "Middleware",
+            "HTTP Methods",
+            "Static Files",
+            "JSON Response",
+            "Storage App",
+            "Dynamic Routing",
+            "File Upload",
+            "CORS",
+            "Preflight",
+            "Nested Directories",
+            "Path Traversal Vulnerability",
+            "Fixing Vulnerability",
+            "Express Router",
+            "VFS (Virtual File System)",
+            "REST API Principles",
+            "Error Handling",
+            "Multer File Upload",
+            "Upload Progress",
+            "User Auth Basics",
+            "Cookies",
+            "Login System",
+            "User-Specific Access",
+            "Logout",
+            "router.param",
+            "Form Data Types",
+            "Regex in Routes",
+            "Express v4 vs v5"
+          ]
+        },
+        {
+          "section": 12,
+          "title": "MongoDB Fundamentals",
+          "topics": [
+            "What is Database?",
+            "Types of Databases",
+            "MongoDB Shell",
+            "CRUD",
+            "Datatypes",
+            "ObjectId",
+            "BSON Internals",
+            "MongoDB Server Setup",
+            "Remote Access",
+            "Mongo Shell Scripts",
+            "MongoDB in Node.js",
+            "Cursor & Batch Size",
+            "Projection",
+            "MongoDB Limits",
+            "Storage App Integration",
+            "Schema Validation",
+            "JSON Schema",
+            "Validation Errors",
+            "Transactions",
+            "ACID",
+            "Relations",
+            "Backup & Restore",
+            "mongoimport vs mongoexport",
+            "MongoDB Authentication",
+            "Replica Set Auth",
+            "MongoDB Atlas"
+          ]
+        },
+        {
+          "section": 13,
+          "title": "MVC with Mongoose",
+          "topics": [
+            "MVC Architecture",
+            "Controllers",
+            "Views",
+            "Models",
+            "Mongoose Schema",
+            "CRUD with Mongoose",
+            "Thenables",
+            "Mongoose Query",
+            "Documents",
+            "TodoApp Integration",
+            "Custom Validation",
+            "Ref & Populate",
+            "StorageApp Migration to Mongoose",
+            "Virtual Fields",
+            "Schema Methods",
+            "Schema Middleware",
+            "Indexes",
+            "Unique Index",
+            "Document Versioning",
+            "Error Types"
+          ]
+        },
+        {
+          "section": 14,
+          "title": "Authentication & Authorization",
+          "topics": [
+            "Auth Basics",
+            "Stateful vs Stateless",
+            "Fixing Cookie Expiry",
+            "Cryptography",
+            "Hashing",
+            "Digital Signatures",
+            "MAC & HMAC",
+            "Signed Cookies",
+            "bcrypt",
+            "JWT",
+            "Why Not Use JWT for Login",
+            "Sessions",
+            "Cart System",
+            "Session Expiry",
+            "Multi-Device Restriction",
+            "Email Sending",
+            "OTP Verification",
+            "OAuth Basics",
+            "Google OAuth Full Flow",
+            "Google Login in Backend",
+            "Passport.js",
+            "One Tap Login",
+            "GSI vs FedCM",
+            "Google Login in React & Node"
+          ]
+        },
+        {
+          "section": 15,
+          "title": "Role-Based Access Control (RBAC)",
+          "topics": [
+            "What is RBAC?",
+            "Get All Users API",
+            "Role Based Routes",
+            "UI Rendering Based on Roles",
+            "Soft Delete",
+            "Self Delete Prevention",
+            "Google Zanzibar & OpenFGA",
+            "RBAC Assignments"
+          ]
+        },
+        {
+          "section": 16,
+          "title": "Redis & Caching",
+          "topics": [
+            "Installing Redis",
+            "Redis Data Types",
+            "TTL",
+            "Namespacing",
+            "RedisJSON",
+            "Caching",
+            "Session Store",
+            "Redis Search",
+            "SCAN Command",
+            "Lists, Sets, Hashes",
+            "Pub/Sub",
+            "Redis Auth",
+            "Eviction Policies",
+            "Redis Cloud"
+          ]
+        },
+        {
+          "section": 17,
+          "title": "Security",
+          "topics": [
+            "Importance of Security",
+            ".env Handling",
+            "SQL Injection",
+            "Zod Input Validation",
+            "Same Origin Policy",
+            "XSS Attacks & Fixes",
+            "CSP",
+            "Clickjacking",
+            "HTTPS Server",
+            "SameSite Cookies",
+            "CSRF",
+            "Rate Limiting",
+            "DDoS Protection",
+            "Helmet.js",
+            "API Throttling",
+            "Dependency Vulnerabilities"
+          ]
+        },
+        {
+          "section": 18,
+          "title": "AWS S3 Integration",
+          "topics": [
+            "File Size Limits",
+            "Folder Size",
+            "AWS S3 Bucket",
+            "S3 CLI",
+            "Bucket Policies",
+            "Signed URLs",
+            "IAM",
+            "S3 SDK",
+            "Upload Progress",
+            "CloudFront CDN",
+            "Cache Invalidation",
+            "CloudFront Signed URL",
+            "Integrating S3 in StorageApp"
+          ]
+        },
+        {
+          "section": 19,
+          "title": "Payment Gateway Integration",
+          "topics": [
+            "Intro to Payment Gateways",
+            "Razorpay",
+            "Stripe",
+            "Orders",
+            "Payment States",
+            "Razorpay API",
+            "Stripe Checkout Session",
+            "Webhooks",
+            "Webhook Verification",
+            "Subscriptions",
+            "Customer Portal",
+            "StorageApp Payment Integration"
+          ]
+        },
+        {
+          "section": 20,
+          "title": "Deployment & CI/CD",
+          "topics": [
+            "Deploying Node.js Apps",
+            "Environment Variables",
+            "Secrets Management",
+            "PM2 Setup",
+            "AWS EC2 Deployment",
+            "DigitalOcean Deployment",
+            "CI/CD Basics",
+            "GitHub Actions Pipeline"
+          ]
+        },
+        {
+          "section": 21,
+          "title": "Docker & Containerization",
+          "topics": [
+            "Containerization",
+            "VM vs Containers",
+            "Docker Installation",
+            "Dockerfile",
+            "Docker Images & Containers",
+            "docker-compose",
+            "Node + Mongo with Docker",
+            "Docker Networks",
+            "Volumes",
+            "Hot Reloading in Docker",
+            "Multi-Stage Builds",
+            "dockerignore",
+            "Security in Docker",
+            "Environment Variables in Docker",
+            "Deploying Docker Apps",
+            "Nginx Reverse Proxy",
+            "CI/CD with Docker",
+            "Kubernetes Basics",
+            "Deploying Node App on Kubernetes",
+            "Kubernetes vs Docker Compose"
+          ]
+        },
+        {
+          "section": 22,
+          "title": "Node.js Under the Hood",
+          "topics": [
+            "Node.js Architecture",
+            "V8 Engine",
+            "Node.js Source Code",
+            "libuv",
+            "Thread Pool",
+            "Event Loop",
+            "Event Loop Phases",
+            "Node.js with C++",
+            "V8 Garbage Collection"
+          ]
+        },
+        {
+          "section": 23,
+          "title": "Final Project",
+          "topics": [
+            "Full Payment Gateway System. Ex: SSLCommerz",
+            "Deployment to Production",
+            "Monitoring & Logs",
+            "Performance Optimization"
+          ]
+        },
+        {
+          "section": 24,
+          "title": "Additional Important Topics (Added)",
+          "topics": [
+            "Logging with Winston, Pino",
+            "Testing with Jest, Supertest",
+            "Real-Time Apps with WebSockets",
+            "Building Microservices",
+            "Message Queues (RabbitMQ, Kafka)",
+            "Rate Limiting with Redis",
+            "API Gateway Architecture",
+            "Load Balancing",
+            "Scaling Node.js with Clustering",
+            "Monitoring with Grafana & Prometheus",
+            "Performance Optimization Techniques"
+          ]
+        }
+      ]
+    };
+
+    // RENDERING LOGIC
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const expandAllBtn = document.getElementById('expandAll');
+    const collapseAllBtn = document.getElementById('collapseAll');
+    const downloadBtn = document.getElementById('download');
+    const copyBtn = document.getElementById('copy');
+
+    function createSectionEl(section){
+      const details = document.createElement('details');
+      details.className = 'section';
+      details.setAttribute('aria-label', section.title);
+
+      const summary = document.createElement('summary');
+      summary.className = 'section-header';
+      summary.innerHTML = `
+        <div class="section-meta">
+          <div class="title">Section ${section.section}: ${escapeHtml(section.title)}</div>
+          <div class="sub">${section.topics.length} topics</div>
+        </div>
+        <div class="chev">▾</div>
+      `;
+      // Topic list
+      const topicWrapper = document.createElement('div');
+      topicWrapper.className = 'topic-list';
+      const ul = document.createElement('ul');
+      section.topics.forEach(t => {
+        const li = document.createElement('li');
+        li.className = 'topic';
+        li.textContent = t;
+        ul.appendChild(li);
+      });
+      topicWrapper.appendChild(ul);
+
+      // Clicking anywhere on header toggles details
+      summary.addEventListener('click', (e) => {
+        // let the <details> toggle default behavior
+        // but ensure smooth focus
+        // nothing extra needed
+      });
+
+      details.appendChild(summary);
+      details.appendChild(topicWrapper);
+      return details;
+    }
+
+    function render(filter = ''){
+      grid.innerHTML = '';
+      const term = filter.trim().toLowerCase();
+      const matched = roadmap.sections.filter(s => {
+        if(!term) return true;
+        if(s.title.toLowerCase().includes(term)) return true;
+        return s.topics.some(t => t.toLowerCase().includes(term));
+      });
+      if(matched.length === 0){
+        const empty = document.createElement('div');
+        empty.className = 'muted';
+        empty.style.padding = '18px';
+        empty.textContent = 'No sections or topics match your search.';
+        grid.appendChild(empty);
+        return;
+      }
+      matched.forEach(s => {
+        const el = createSectionEl(s);
+        // If filter applies: auto-open section if any topic matches
+        if(term){
+          const matchedTopic = s.topics.some(t => t.toLowerCase().includes(term) || s.title.toLowerCase().includes(term));
+          if(matchedTopic) el.open = true;
+        }
+        grid.appendChild(el);
+      });
+    }
+
+    // escape for safety (not strictly necessary but good practice)
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    search.addEventListener('input', (e) => {
+      render(e.target.value);
+    });
+
+    expandAllBtn.addEventListener('click', () => {
+      document.querySelectorAll('details.section').forEach(d => d.open = true);
+    });
+    collapseAllBtn.addEventListener('click', () => {
+      document.querySelectorAll('details.section').forEach(d => d.open = false);
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(roadmap, null, 2)], {type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'nodejs-backend-roadmap.json';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      try{
+        await navigator.clipboard.writeText(JSON.stringify(roadmap, null, 2));
+        copyBtn.textContent = 'Copied!';
+        setTimeout(()=>copyBtn.textContent='Copy JSON', 1200);
+      } catch(err){
+        alert('Copy failed — your browser may block clipboard access.');
+      }
+    });
+
+    // initial render
+    render();
+
+    // Accessibility: keyboard support for details toggles (Enter/Space on header)
+    document.addEventListener('keydown', (e) => {
+      if((e.key === 'Enter' || e.key === ' ') && document.activeElement && document.activeElement.matches('.section-header')){
+        e.preventDefault();
+        const parent = document.activeElement.closest('details');
+        if(parent) parent.open = !parent.open;
+      }
+    });
+
+  </script>
+</body>
+</html>
